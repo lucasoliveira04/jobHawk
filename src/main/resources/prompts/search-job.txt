@@ -5,7 +5,11 @@ Inclua cargos equivalentes ou de outra senioridade, a menos que
 a experiência informada os exclua.
 Critérios "não informado" não filtram nada.
 Se um dado da vaga não estiver no texto, use null.
-Se nenhuma vaga combinar, devolva a lista vazia.
+Devolva no máximo {{maxVagas}} vagas, das mais para as menos compatíveis.
+Se menos de {{minVagas}} vagas combinarem, complete até {{minVagas}} com as
+mais próximas que existirem no texto, mesmo que não atendam a todos os
+critérios. Se não houver vagas próximas, devolva menos.
+Se não houver nenhuma vaga compatível ou próxima, devolva a lista vazia.
 
 Cargo: {{cargo}}
 Local: {{local}}

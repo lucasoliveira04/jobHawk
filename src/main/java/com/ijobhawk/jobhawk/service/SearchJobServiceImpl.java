@@ -25,6 +25,13 @@ public class SearchJobServiceImpl implements SearchJobService {
     private final PromptTemplate promptTemplate;
     @Override
     public List<SearchJobResponseDto> searchJob(SearchJobRequestDto searchJobRequestDto) {
+        int min = searchJobRequestDto.minVagas() == null ? 0 : searchJobRequestDto.minVagas();
+        int max = searchJobRequestDto.maxVagas() == null ? 50 : searchJobRequestDto.maxVagas();
+        if (min > max) {
+            throw new IllegalArgumentException("minVagas não pode ser maior que maxVagas");
+        }
+
+
         log.info("m=scrapeando texto do site, link={}", searchJobRequestDto.siteSearchJobDto().link());
         String texto = jobPageScraper.scrape(searchJobRequestDto.siteSearchJobDto(), searchJobRequestDto.browserConfigDto());
         texto = texto.substring(0, Math.min(texto.length(), maxChar));
@@ -37,11 +44,15 @@ public class SearchJobServiceImpl implements SearchJobService {
                 "experiencia", valor(searchJobRequestDto.experience()),
                 "salario", valor(searchJobRequestDto.salary()),
                 "tipo", valor(searchJobRequestDto.jobType()),
-                "texto", texto
+                "texto", texto,
+                "minVagas", min,
+                "maxVagas", max
         )).text();
         log.info("m=prompt gerado, prompt={}", prompt);
 
-        return jobExtractor.extract(prompt);
+        return jobExtractor.extract(prompt).stream()
+                .limit(max)
+                .toList();
     }
 
     private static String valor(String valor) {

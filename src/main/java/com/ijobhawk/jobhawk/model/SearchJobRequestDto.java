@@ -1,5 +1,8 @@
 package com.ijobhawk.jobhawk.model;
 
+import jakarta.validation.constraints.Max;
+import jakarta.validation.constraints.Min;
+
 public record SearchJobRequestDto(
         String title,
         String cargo,
@@ -8,6 +11,10 @@ public record SearchJobRequestDto(
         String salary,
         String jobType,
         WhatSiteSearchJobDto siteSearchJobDto,
-        BrowserConfigDto browserConfigDto
+        BrowserConfigDto browserConfigDto,
+        @Min(0) @Max(50)
+        Integer minVagas,
+        @Min(1) @Max(50)
+        Integer maxVagas
 ) {
 }
