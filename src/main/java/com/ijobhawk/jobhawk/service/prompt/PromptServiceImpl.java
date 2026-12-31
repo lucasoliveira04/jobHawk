@@ -13,15 +13,16 @@ import org.springframework.stereotype.Service;
 public class PromptServiceImpl implements PromptService {
 
     @Value("${max_char}")
-    private int maxChar;
+    private int maxCharsPadrao;
 
     private final PromptMapper promptMapper;
     @Override
     public String gerarPrompt(SearchJobRequestDto request, String texto, int minVagas, int maxVagas) {
-        String textoCortado = texto.substring(0, Math.min(texto.length(), maxChar));
+        int maxChars = request.maxChars() == null ? maxCharsPadrao : request.maxChars();
+        String textoCortado = texto.substring(0, Math.min(texto.length(), maxChars));
         String prompt = promptMapper.toPrompt(request, textoCortado, minVagas, maxVagas);
 
-        log.info("m=prompt gerado, tamanhoTexto={}, tamanhoPrompt={}", texto.length(), prompt.length());
+        log.info("m=prompt gerado, tamanhoTexto={}, maxChars={}, tamanhoPrompt={}", texto.length(), maxChars, prompt.length());
         return prompt;
     }
 }

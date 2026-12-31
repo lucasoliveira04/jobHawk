@@ -15,6 +15,8 @@ public record SearchJobRequestDto(
         @Min(0) @Max(50)
         Integer minVagas,
         @Min(1) @Max(50)
-        Integer maxVagas
+        Integer maxVagas,
+        @Min(1000) @Max(20000)
+        Integer maxChars
 ) {
 }
