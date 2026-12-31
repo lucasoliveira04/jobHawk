@@ -1,4 +1,6 @@
 spring:
+  config:
+    import: optional:file:.env[.properties]
   application:
     name: jobHawk
   profiles:
@@ -16,3 +18,5 @@ jobhawk:
     base-url: ${AI_BASE_URL}
     model-name: ${AI_MODEL_NAME}
     temperature: ${AI_TEMPERATURE}
+
+max_char: 15000
