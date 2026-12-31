@@ -3,6 +3,7 @@ package com.ijobhawk.jobhawk.config.scraper;
 import com.ijobhawk.jobhawk.config.properties.PlaywrightProperties;
 import com.ijobhawk.jobhawk.model.BrowserConfigDto;
 import com.ijobhawk.jobhawk.model.WhatSiteSearchJobDto;
+import com.ijobhawk.jobhawk.service.CookieService;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.Cookie;
 import lombok.RequiredArgsConstructor;
@@ -12,6 +13,7 @@ import org.springframework.web.server.ResponseStatusException;
 
 import java.net.URI;
 import java.util.List;
+import java.util.Optional;
 
 @Component
 @RequiredArgsConstructor
@@ -19,6 +21,7 @@ public class JobPageScraper {
 
     private final Playwright playwright;
     private final PlaywrightProperties playwrightProperties;
+    private final CookieService cookieService;
 
     // playwright não é thread-safe, então precisa ser sincronizado para evitar problemas de concorrência
     public synchronized String scrape(WhatSiteSearchJobDto site, BrowserConfigDto config) {
@@ -36,7 +39,8 @@ public class JobPageScraper {
              BrowserContext context = browser.newContext()) {
 
             context.setDefaultTimeout(timeout);
-            adicionarCookieDeSessao(context, site);
+            Optional<Cookie> cookie = cookieService.criarCookieDeSessao(site);
+            cookie.ifPresent(c -> context.addCookies(List.of(c)));
 
             Page page = context.newPage();
             page.navigate(site.link());
@@ -44,31 +48,5 @@ public class JobPageScraper {
 
             return page.locator("body").innerText();
         }
-    }
-
-    private static void adicionarCookieDeSessao(BrowserContext context, WhatSiteSearchJobDto site) {
-        if (site.cookieSessionId() == null || site.cookieSessionId().isBlank()) {
-            return;
-        }
-
-        URI uri = URI.create(site.link());
-        // usa a raiz do site para o cookie valer em todas as páginas, não só no caminho do link
-        String raizDoSite = uri.getScheme() + "://" + uri.getAuthority() + "/";
-
-        context.addCookies(List.of(
-                new Cookie(nomeDoCookie(site, uri.getHost()), site.cookieSessionId())
-                        .setUrl(raizDoSite)
-                        .setHttpOnly(true)));
-    }
-
-    private static String nomeDoCookie(WhatSiteSearchJobDto site, String host) {
-        if (site.cookieName() != null && !site.cookieName().isBlank()) {
-            return site.cookieName();
-        }
-        if (host != null && (host.equals("linkedin.com") || host.endsWith(".linkedin.com"))) {
-            return "li_at";
-        }
-        throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                "Informe o cookieName junto com o cookieSessionId");
     }
 }
