@@ -18,3 +18,5 @@ jobhawk:
     base-url: ${AI_BASE_URL}
     model-name: ${AI_MODEL_NAME}
     temperature: ${AI_TEMPERATURE}
+
+max_char: 15000
