@@ -1,4 +1,4 @@
-package com.ijobhawk.jobhawk.service;
+package com.ijobhawk.jobhawk.service.mapper;
 
 import com.ijobhawk.jobhawk.model.SearchJobRequestDto;
 import dev.langchain4j.model.input.PromptTemplate;

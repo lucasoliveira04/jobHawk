@@ -3,6 +3,7 @@ package com.ijobhawk.jobhawk.service;
 import com.ijobhawk.jobhawk.config.scraper.JobPageScraper;
 import com.ijobhawk.jobhawk.model.SearchJobRequestDto;
 import com.ijobhawk.jobhawk.model.SearchJobResponseDto;
+import com.ijobhawk.jobhawk.service.mapper.PromptMapper;
 import dev.langchain4j.model.input.PromptTemplate;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;

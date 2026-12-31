@@ -3,15 +3,12 @@ package com.ijobhawk.jobhawk.config.scraper;
 import com.ijobhawk.jobhawk.config.properties.PlaywrightProperties;
 import com.ijobhawk.jobhawk.model.BrowserConfigDto;
 import com.ijobhawk.jobhawk.model.WhatSiteSearchJobDto;
-import com.ijobhawk.jobhawk.service.CookieService;
+import com.ijobhawk.jobhawk.service.cookie.CookieService;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.Cookie;
 import lombok.RequiredArgsConstructor;
-import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Component;
-import org.springframework.web.server.ResponseStatusException;
 
-import java.net.URI;
 import java.util.List;
 import java.util.Optional;
 
