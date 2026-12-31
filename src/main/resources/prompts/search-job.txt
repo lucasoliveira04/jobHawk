@@ -19,3 +19,5 @@ Tipo: {{tipo}}
 
 TEXTO DA PÁGINA:
 {{texto}}
+
+Em "url", copie exatamente o endereço marcado como [URL: ...] junto da vaga; se não houver, use null.

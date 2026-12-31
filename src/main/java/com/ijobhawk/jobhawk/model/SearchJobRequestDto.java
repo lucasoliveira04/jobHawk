@@ -9,6 +9,8 @@ public record SearchJobRequestDto(
         String title,
         String cargo,
         String location,
+        String description,
+        String company,
         String experience,
         String salary,
         String jobType,
