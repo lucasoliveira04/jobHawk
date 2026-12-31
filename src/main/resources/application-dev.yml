@@ -5,6 +5,6 @@ logging:
 
 jobhawk:
   playwright:
-    headless: false
+    headless: true
     slow-mo-ms: 200
     timeout-ms: 30000
