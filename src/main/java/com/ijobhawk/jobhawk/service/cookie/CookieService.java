@@ -1,4 +1,4 @@
-package com.ijobhawk.jobhawk.service;
+package com.ijobhawk.jobhawk.service.cookie;
 
 import com.ijobhawk.jobhawk.model.WhatSiteSearchJobDto;
 import com.microsoft.playwright.options.Cookie;

@@ -1,4 +1,4 @@
-package com.ijobhawk.jobhawk.service;
+package com.ijobhawk.jobhawk.service.cookie;
 
 import com.ijobhawk.jobhawk.model.WhatSiteSearchJobDto;
 import com.microsoft.playwright.options.Cookie;
@@ -11,7 +11,7 @@ import java.net.URI;
 import java.util.Optional;
 @Service
 @RequiredArgsConstructor
-public class CookieServiceImpl implements CookieService{
+public class CookieServiceImpl implements CookieService {
     @Override
     public Optional<Cookie> criarCookieDeSessao(WhatSiteSearchJobDto site) {
         if (site.cookieSessionId() == null || site.cookieSessionId().isBlank()) {
