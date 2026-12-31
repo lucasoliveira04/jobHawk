@@ -1,7 +1,9 @@
 package com.ijobhawk.jobhawk.model;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Max;
 import jakarta.validation.constraints.Min;
+import jakarta.validation.constraints.NotNull;
 
 public record SearchJobRequestDto(
         String title,
@@ -10,6 +12,8 @@ public record SearchJobRequestDto(
         String experience,
         String salary,
         String jobType,
+        @NotNull(message = "Informe o siteSearchJobDto")
+        @Valid
         WhatSiteSearchJobDto siteSearchJobDto,
         BrowserConfigDto browserConfigDto,
         @Min(0) @Max(50)
